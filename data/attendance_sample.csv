@@ -1,0 +1,21 @@
+student_id,name,date,status
+S001,Ahmed Ali,2026-10-05,present
+S001,Ahmed Ali,2026-10-12,present
+S001,Ahmed Ali,2026-10-19,present
+S001,Ahmed Ali,2026-10-26,present
+S002,Mona Hassan,2026-10-05,present
+S002,Mona Hassan,2026-10-12,absent
+S002,Mona Hassan,2026-10-19, Late 
+S002,Mona Hassan,2026-10-26,present
+S003,Omar Said,2026-10-05,present
+S003,Omar Said,2026-10-12,absent
+S003,Omar Said,2026-10-26,absent
+S004,Sara Nabil,2026-10-05,present
+S004,Sara Nabil,2026-10-05,present
+S004,Sara Nabil,2026-10-12,present
+S004,Sara Nabil,2026-10-19,present
+S004,Sara Nabil,2026-10-26,absent
+S005,Karim Adel,2026-10-05,PRESENT
+S005,Karim Adel,2026-10-12,absent
+S005,Karim Adel,2026-10-19,absent
+S005,Karim Adel,2026-10-26,present 
