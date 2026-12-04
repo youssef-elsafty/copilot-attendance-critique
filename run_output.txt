@@ -1,0 +1,7 @@
+Student ID | Name        | Attended | Total Sessions | Percentage | At Risk
+-----------+-------------+----------+----------------+------------+--------
+S001       | Ahmed Ali   | 4        | 4              | 100.0%     | No     
+S002       | Mona Hassan | 3        | 4              | 75.0%      | No     
+S003       | Omar Said   | 1        | 4              | 25.0%      | Yes    
+S004       | Sara Nabil  | 3        | 4              | 75.0%      | No     
+S005       | Karim Adel  | 2        | 4              | 50.0%      | Yes    

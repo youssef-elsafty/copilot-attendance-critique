@@ -1,0 +1,71 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/week4
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 14 items
+
+tests/test_attendance.py::test_sample_sorted_by_student_id PASSED        [  7%]
+tests/test_attendance.py::test_full_attendance PASSED                    [ 14%]
+tests/test_attendance.py::test_late_counts_as_attended_and_spaces_ignored PASSED [ 21%]
+tests/test_attendance.py::test_exactly_threshold_is_not_at_risk PASSED   [ 28%]
+tests/test_attendance.py::test_missing_date_counts_as_absent FAILED      [ 35%]
+tests/test_attendance.py::test_duplicate_row_counted_once FAILED         [ 42%]
+tests/test_attendance.py::test_status_case_insensitive PASSED            [ 50%]
+tests/test_attendance.py::test_name_is_kept PASSED                       [ 57%]
+tests/test_attendance.py::test_header_only_returns_empty_list PASSED     [ 64%]
+tests/test_attendance.py::test_unknown_status_raises_with_line_number PASSED [ 71%]
+tests/test_attendance.py::test_missing_column_raises PASSED              [ 78%]
+tests/test_attendance.py::test_missing_file PASSED                       [ 85%]
+tests/test_attendance.py::test_custom_threshold FAILED                   [ 92%]
+tests/test_attendance.py::test_rounding_to_one_decimal PASSED            [100%]
+
+=================================== FAILURES ===================================
+______________________ test_missing_date_counts_as_absent ______________________
+
+    def test_missing_date_counts_as_absent():
+        # S003 has no row for 2026-10-19 -> 1 of 4, not 1 of 3
+        r = by_id(summarize_attendance(SAMPLE))["S003"]
+>       assert (r["attended"], r["total_sessions"], r["percentage"], r["at_risk"]) == (1, 4, 25.0, True)
+E       AssertionError: assert (1, 3, 33.3, True) == (1, 4, 25.0, True)
+E         
+E         At index 1 diff: 3 != 4
+E         
+E         Full diff:
+E           (
+E               1,
+E         -     4,...
+E         
+E         ...Full output truncated (7 lines hidden), use '-vv' to show
+
+tests/test_attendance.py:49: AssertionError
+_______________________ test_duplicate_row_counted_once ________________________
+
+    def test_duplicate_row_counted_once():
+        # S004 has 2026-10-05 twice -> 3 of 4, not 4 of 5
+        r = by_id(summarize_attendance(SAMPLE))["S004"]
+>       assert (r["attended"], r["total_sessions"], r["percentage"]) == (3, 4, 75.0)
+E       AssertionError: assert (4, 5, 80.0) == (3, 4, 75.0)
+E         
+E         At index 0 diff: 4 != 3
+E         
+E         Full diff:
+E           (
+E         -     3,
+E               4,...
+E         
+E         ...Full output truncated (5 lines hidden), use '-vv' to show
+
+tests/test_attendance.py:55: AssertionError
+____________________________ test_custom_threshold _____________________________
+
+    def test_custom_threshold():
+        r = by_id(summarize_attendance(SAMPLE, threshold=80))["S004"]
+>       assert r["at_risk"] is True
+E       assert False is True
+
+tests/test_attendance.py:95: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_attendance.py::test_missing_date_counts_as_absent - Asserti...
+FAILED tests/test_attendance.py::test_duplicate_row_counted_once - AssertionE...
+FAILED tests/test_attendance.py::test_custom_threshold - assert False is True
+========================= 3 failed, 11 passed in 0.06s =========================

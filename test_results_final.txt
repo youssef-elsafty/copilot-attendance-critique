@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/week4
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 18 items
+
+tests/test_attendance.py::test_sample_sorted_by_student_id PASSED        [  5%]
+tests/test_attendance.py::test_full_attendance PASSED                    [ 11%]
+tests/test_attendance.py::test_late_counts_as_attended_and_spaces_ignored PASSED [ 16%]
+tests/test_attendance.py::test_exactly_threshold_is_not_at_risk PASSED   [ 22%]
+tests/test_attendance.py::test_missing_date_counts_as_absent PASSED      [ 27%]
+tests/test_attendance.py::test_duplicate_row_counted_once PASSED         [ 33%]
+tests/test_attendance.py::test_status_case_insensitive PASSED            [ 38%]
+tests/test_attendance.py::test_name_is_kept PASSED                       [ 44%]
+tests/test_attendance.py::test_header_only_returns_empty_list PASSED     [ 50%]
+tests/test_attendance.py::test_unknown_status_raises_with_line_number PASSED [ 55%]
+tests/test_attendance.py::test_missing_column_raises PASSED              [ 61%]
+tests/test_attendance.py::test_missing_file PASSED                       [ 66%]
+tests/test_attendance.py::test_custom_threshold PASSED                   [ 72%]
+tests/test_attendance.py::test_rounding_to_one_decimal PASSED            [ 77%]
+tests/test_attendance.py::test_output_sorted_when_input_unsorted PASSED  [ 83%]
+tests/test_attendance.py::test_at_risk_uses_the_rounded_percentage PASSED [ 88%]
+tests/test_attendance.py::test_get_at_risk_students_uses_the_summary PASSED [ 94%]
+tests/test_attendance.py::test_get_at_risk_students_empty PASSED         [100%]
+
+============================== 18 passed in 0.07s ==============================

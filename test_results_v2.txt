@@ -1,0 +1,34 @@
+..............FF                                                         [100%]
+=================================== FAILURES ===================================
+____________________ test_output_sorted_when_input_unsorted ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_output_sorted_when_input_0')
+
+    def test_output_sorted_when_input_unsorted(tmp_path):
+        # The sample file is already in ID order, so the first sort test could not catch this.
+        path = write_csv(tmp_path, HEADER + "S002,B,2026-10-05,present\nS001,A,2026-10-05,present\n")
+>       assert [r["student_id"] for r in summarize_attendance(path)] == ["S001", "S002"]
+E       AssertionError: assert ['S002', 'S001'] == ['S001', 'S002']
+E         
+E         At index 0 diff: 'S002' != 'S001'
+E         Use -v to get more diff
+
+tests/test_attendance.py:111: AssertionError
+___________________ test_at_risk_uses_the_rounded_percentage ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_at_risk_uses_the_rounded_0')
+
+    def test_at_risk_uses_the_rounded_percentage(tmp_path):
+        # 2999 of 4000 = 74.975% -> shown as 75.0, so by rule 6 it is NOT at risk.
+        rows = [f"S001,A,d{i:04d},present" for i in range(2999)]
+        rows += [f"S001,A,d{i:04d},absent" for i in range(2999, 4000)]
+        r = summarize_attendance(write_csv(tmp_path, HEADER + "\n".join(rows) + "\n"))[0]
+        assert r["percentage"] == 75.0
+>       assert r["at_risk"] is False
+E       assert True is False
+
+tests/test_attendance.py:120: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_attendance.py::test_output_sorted_when_input_unsorted - Ass...
+FAILED tests/test_attendance.py::test_at_risk_uses_the_rounded_percentage - a...
+2 failed, 14 passed in 0.05s
